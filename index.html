@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vibescape Stays</title>
+
+<!-- Link to Google Fonts for Spicy Rice -->
+<link href="https://fonts.googleapis.com/css2?family=Spicy+Rice&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- GLOBAL ---------- */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #faf8f4;
+    color: #2b2b2b;
+}
+a { text-decoration: none; color: inherit; }
+
+/* ---------- HEADER ---------- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 60px;
+    background: #ffffffd9;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    flex-wrap: nowrap; /* Ensures items stay on one line */
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    font-weight: 500;
+}
+
+header .cta-login {
+    padding: 8px 18px;
+    border-radius: 24px;
+    background: #2a2a2a;
+    color: white;
+    font-weight: 500;
+}
+
+/* ---------- HERO ---------- */
+.hero {
+    height: 70vh;
+    background: url('https://media.discordapp.net/attachments/1439176414996860941/1439319059542970550/fd_3.png?ex=691a15d5&is=6918c455&hm=8e5811690a5b6c9704b3d4ae107095d6bed5c9cad9c7d68fd733e76071b5f14a&=&format=webp&quality=lossless&width=1243&height=699') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    background-size: cover;
+}
+.hero::after{
+    content:"";
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.35);
+}
+.hero * { position: relative; z-index: 10; }
+.hero h1 {
+    font-size: 60px; /* Adjust size */
+    letter-spacing: 2px;
+    margin: 0;
+    font-weight: 800;
+    font-family: 'Spicy Rice', cursive;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+}
+.hero p {
+    font-size: 22px;
+    margin-top: 10px;
+    opacity: 0.9;
+}
+.hero button {
+    margin-top: 25px;
+    padding: 14px 32px;
+    background: #ffffffdd;
+    color: #111;
+    border: none;
+    border-radius: 28px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.hero button:hover {
+    background: #fff;
+}
+
+/* ---------- LOCATIONS GRID ---------- */
+.section-title {
+    text-align: center;
+    margin: 40px 0 20px; /* Reduced margin */
+    font-size: 30px;
+    font-weight: 700;
+    font-family: 'Spicy Rice', cursive;
+}
+.locations {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+.location-card {
+    width: 300px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+    transition: 0.25s;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+.location-card:hover {
+    transform: translateY(-6px);
+}
+.location-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+.location-card h3 {
+    padding: 14px 20px 4px;
+    font-size: 22px;
+}
+.location-card p {
+    padding: 0 20px 20px;
+    font-size: 15px;
+    opacity: 0.7;
+}
+
+/* ---------- AMENITIES ---------- */
+.amenities {
+    display: flex;
+    justify-content: center;
+    margin: 40px 0 90px;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+.amenity {
+    text-align: center;
+}
+.amenity i {
+    font-size: 34px;
+    color: #e09e4b;
+}
+.amenity p {
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background: #111;
+    color: #dadada;
+    padding: 40px 60px;
+    text-align: center;
+    font-size: 15px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+    header {
+        padding: 20px;
+    }
+    .nav-links {
+        flex-direction: row; /* Ensures items are still on one line even on mobile */
+        gap: 16px;
+    }
+    .hero h1 {
+        font-size: 50px;
+    }
+    .hero p {
+        font-size: 18px;
+    }
+    .hero button {
+        font-size: 16px;
+    }
+    .locations {
+        gap: 15px;
+        justify-content: space-between;
+    }
+    .location-card {
+        width: 100%;
+        max-width: 400px;
+    }
+    .amenities {
+        gap: 30px;
+    }
+}
+</style>
+
+<!-- ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="nav-links">
+        <a href="about.html">About us</a>
+        <a href="loc.html">Locations</a>
+        <a href="con.html">Contact</a>
+    </div>
+
+    <a href="#" class="cta-login">Log in</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>VIBESCAPE</h1>
+    <p>Where culture feels like home</p>
+    <button onclick="window.location.href='booking.html'">Start booking</button>
+</section>
+
+<!-- LOCATIONS -->
+<h2 class="section-title">Our international stays</h2>
+
+<div class="locations">
+    <div class="location-card">
+        <img src="https://scontent-sof1-2.xx.fbcdn.net/v/t1.15752-9/581803623_2013723769472442_414847020338948575_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=0024fc&_nc_ohc=23OOEVWHTFMQ7kNvwHRFmC6&_nc_oc=AdkQpeT4F74hKQqN7kWyfGqnpVaknx3ZZMJFCTLGclAHyT5AAdaq4iZVO4cxXgKxGxY&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-sof1-2.xx&oh=03_Q7cD3wF8oXIuNbCC-viI-CTbbgY2mZoKH14QLSojzhiCMl0r3w&oe=69403304">
+        <h3>Bulgaria</h3>
+        <p>Mountain escapes, cozy chalets, warm Balkan comfort.</p>
+    </div>
+
+    <div class="location-card">
+        <img src="https://scontent-sof1-1.xx.fbcdn.net/v/t1.15752-9/582009307_1595970497953143_2430245066255361344_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=0024fc&_nc_ohc=KAy7ij291g8Q7kNvwEYk2QU&_nc_oc=Adm3iLFwSso1CnbskXggSC4IN8nP5nUad_AD2F0AJUmBW47Y3NEZbxg1zfG4_n4ZKdA&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=scontent-sof1-1.xx&oh=03_Q7cD3wEwjy5OrPlY06oVhON8q0A_n4a2RsyvapHqv9FHSTTWYw&oe=69401009">
+        <h3>France</h3>
+        <p>Rooftops, patisseries, romantic city corners, pure chic.</p>
+    </div>
+
+    <div class="location-card">
+        <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcRMI7vY6QoaBtnkYYdJgkyc6x2ZHs8AP4yblNW_hYRKZgUO4OJJpp06k9H7WzMO9Vud9grRVElyCaIN4Cq8DplYd1k&s=19">
+        <h3>Sri Lanka</h3>
+        <p>Ocean breeze, palm-shadow mornings, tropical calm.</p>
+    </div>
+</div>
+
+<!-- AMENITIES -->
+<h2 class="section-title">Popular amenities</h2>
+
+<div class="amenities">
+    <div class="amenity">
+        <i class="fa-solid fa-hot-tub-person"></i>
+        <p>Spa corners</p>
+    </div>
+    <div class="amenity">
+        <i class="fa-solid fa-wifi"></i>
+        <p>Fast Wi-Fi</p>
+    </div>
+    <div class="amenity">
+        <i class="fa-solid fa-mug-hot"></i>
+        <p>Local breakfasts</p>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Vibescape International Stays – Designed for the Gen-Z traveler
+</footer>
+
+</body>
+</html>

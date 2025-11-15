@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Vibescape</title>
+
+<!-- Link to Google Fonts for Spicy Rice -->
+<link href="https://fonts.googleapis.com/css2?family=Spicy+Rice&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #faf8f4;
+    color: #2b2b2b;
+}
+a { text-decoration: none; color: inherit; }
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #ffffffd9;
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.nav-links {
+    display: flex;
+    gap: 20px;
+    font-weight: 500;
+    margin-right: auto;
+}
+.search-bar input {
+    padding: 8px 14px;
+    width: 220px;
+    border-radius: 24px;
+    border: 1px solid #ddd;
+}
+header .cta-login {
+    display: block;
+    padding: 8px 18px;
+    border-radius: 24px;
+    background: #2a2a2a;
+    color: white;
+    font-weight: 500;
+    margin-left: 10px;
+    margin-top: -4px
+}
+
+/* HERO */
+.hero {
+    height: 55vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    position: relative;
+}
+.hero-contact {
+    background: url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+}
+.hero::after{
+    content:"";
+    position: absolute;
+    top:0; left:0;
+    width:100%; height:100%;
+    background: rgba(0,0,0,0.45);
+}
+.hero * { position: relative; z-index: 10; }
+.hero h1 {
+    font-size: 50px;
+    margin: 0;
+    font-weight: 800;
+    font-family: 'Spicy Rice', cursive;
+}
+.hero p {
+    font-size: 18px;
+    margin-top: 12px;
+    max-width: 520px;
+}
+
+/* LAYOUT */
+.section-wrapper {
+    max-width: 1100px;
+    margin: 60px auto 40px;
+    padding: 0 24px;
+}
+.section-title {
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-family: 'Spicy Rice', cursive;
+}
+.section-sub {
+    font-size: 14px;
+    opacity: 0.75;
+    margin-bottom: 22px;
+}
+
+/* LOCATION CONTACT CARDS */
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.location-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 20px 20px 22px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+}
+.location-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    font-family: 'Spicy Rice', cursive;
+}
+.location-line {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    margin-bottom: 12px;
+}
+.contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+.contact-label {
+    font-weight: 600;
+}
+.badge {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #111;
+    color: #fdfaf3;
+}
+
+/* FORM + SOCIALS */
+.contact-flex {
+    display: grid;
+    grid-template-columns: 2fr 1.2fr;
+    gap: 32px;
+    margin-top: 40px;
+}
+.form-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px 22px 24px;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+}
+.form-card h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-family: 'Spicy Rice', cursive;
+}
+form {
+    display: grid;
+    gap: 12px;
+    margin-top: 10px;
+}
+input, textarea, select {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: #faf8f4;
+}
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+button[type="submit"] {
+    margin-top: 4px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #111;
+    color: #fdfaf3;
+}
+.social-card {
+    background: #111;
+    color: #fdfaf3;
+    border-radius: 20px;
+    padding: 22px;
+}
+.social-card h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    font-family: 'Spicy Rice', cursive;
+}
+.social-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    margin-top: 8px;
+}
+.social-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #fdfaf3;
+    color: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* FOOTER */
+footer {
+    background: #111;
+    color: #dadada;
+    padding: 32px 60px;
+    text-align: center;
+    font-size: 14px;
+    margin-top: 60px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 950px){
+    header {
+        padding: 16px 20px;
+        align-items: center;
+    }
+    .nav-links { 
+        display: flex;
+        gap: 16px;
+        margin-top: 13px;
+        flex-direction: row; /* Keeps the navigation links on one line */
+        margin-bottom: 16px;
+    }
+    .cta-login {
+        margin-left: auto; /* Aligns "Log in" on the right */
+        margin-top: 10px;
+    }
+    .locations-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-flex {
+        grid-template-columns: 1fr;
+    }
+    .hero h1 { font-size: 38px; }
+}
+@media (max-width: 768px) {
+    header {
+        padding: 16px 20px;
+        align-items: center;
+    }
+    .nav-links {
+        margin-top: 13px;
+        flex-direction: row;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+    .cta-login {
+        padding: 8px 16px;
+    }
+    .hero h1 {
+        font-size: 35px;
+    }
+    .hero p {
+        font-size: 16px;
+        max-width: 100%;
+    }
+    .locations-grid {
+        grid-template-columns: 1fr;
+    }
+    .location-card {
+        width: 100%;
+    }
+    .location-title {
+        font-size: 18px;
+    }
+    .location-line {
+        font-size: 12px;
+    }
+    .contact-row {
+        font-size: 12px;
+    }
+    .badge {
+        font-size: 10px;
+    }
+}
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div style="display: flex; align-items: center; width: 100%;">
+        <div class="nav-links" style="">
+            <a href="index.html">Home</a>
+            <a href="about.html">About us</a>
+            <a href="loc.html">Locations</a>
+        </div>
+
+        <a href="#" class="cta-login">Log in</a>
+    </div>
+</header>
+
+<section class="hero hero-contact">
+    <h1>Contacts & bookings</h1>
+    <p>
+        Message us for dates, group stays, content trips or special eggplant dinners.
+        Pick your location and reach out in the way that feels easiest.
+    </p>
+</section>
+
+<section class="section-wrapper">
+    <h2 class="section-title">Local contacts</h2>
+    <p class="section-sub">
+        Each country has its own host and contact details, plus one global email if you are still choosing a location.
+    </p>
+
+    <div class="locations-grid">
+
+        <!-- BULGARIA -->
+        <div class="location-card">
+            <div class="location-title">Bansko, Bulgaria</div>
+            <div class="location-line">Mountain & seaside houses</div>
+
+            <div class="contact-row">
+                <span class="contact-label">Host:</span>
+                <span>Mira – Bulgaria team</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-solid fa-phone"></i></span>
+                <span>+359 88 123 4567</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-solid fa-envelope"></i></span>
+                <span>bulgaria@vibescape.stay</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-brands fa-whatsapp"></i></span>
+                <span>@vibescape.bg</span>
+            </div>
+            <span class="badge">Best for: winter cabins & city escapes</span>
+        </div>
+
+        <!-- FRANCE -->
+        <div class="location-card">
+            <div class="location-title">Nice, France</div>
+            <div class="location-line">Riviera & city lofts</div>
+
+            <div class="contact-row">
+                <span class="contact-label">Host:</span>
+                <span>Camille – France team</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-solid fa-phone"></i></span>
+                <span>+33 6 12 34 56 78</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-solid fa-envelope"></i></span>
+                <span>france@vibescape.stay</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-brands fa-instagram"></i></span>
+                <span>@vibescape.fr</span>
+            </div>
+            <span class="badge">Best for: rooftops, city girls’ trips</span>
+        </div>
+
+        <!-- SRI LANKA -->
+        <div class="location-card">
+            <div class="location-title">Kandy, Sri Lanka</div>
+            <div class="location-line">Ocean & jungle stays</div>
+
+            <div class="contact-row">
+                <span class="contact-label">Host:</span>
+                <span>Anika – Sri Lanka team</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-solid fa-phone"></i></span>
+                <span>+94 71 234 5678</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-solid fa-envelope"></i></span>
+                <span>srilanka@vibescape.stay</span>
+            </div>
+            <div class="contact-row">
+                <span class="contact-label"><i class="fa-brands fa-whatsapp"></i></span>
+                <span>@vibescape.lk</span>
+            </div>
+            <span class="badge">Best for: surf weeks & slow retreats</span>
+        </div>
+
+    </div>
+</section>
+
+<section class="section-wrapper">
+    <div class="contact-flex">
+
+        <div class="form-card">
+            <h3>Send us a message</h3>
+            <p style="font-size:14px; opacity:0.8;">
+                Not sure where to go yet? Tell us your dates, group size and desired vibe.
+                We will reply with options and available houses.
+            </p>
+
+            <form>
+                <select>
+                    <option selected>Choose location or “I’m not sure yet”</option>
+                    <option>Bansko, Bulgaria</option>
+                    <option>Nice, France</option>
+                    <option>Kandy, Sri Lanka</option>
+                    <option>I’m not sure yet</option>
+                </select>
+
+                <input type="text" placeholder="Your name">
+                <input type="email" placeholder="Your email">
+                <input type="text" placeholder="Preferred dates or month">
+                <textarea placeholder="Tell us how you travel: girls’ trip, couple, solo, family…"></textarea>
+
+                <button type="submit">Send request</button>
+            </form>
+        </div>
+
+        <div class="social-card">
+            <h3>Quick contact</h3>
+            <p style="font-size:14px; opacity:0.9;">
+                For fast questions, last-minute trips or “is the eggplant dish still available?” messages,
+                reach us on socials.
+            </p>
+
+            <div class="social-row">
+                <div class="social-icon"><i class="fa-brands fa-instagram"></i></div>
+                <div>@vibescape_official</div>
+            </div>
+
+            <div class="social-row">
+                <div class="social-icon"><i class="fa-brands fa-tiktok"></i></div>
+                <div>@vibescape_official</div>
+            </div>
+
+            <div class="social-row">
+                <div class="social-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                <div>Global WhatsApp: +44 7700 900000</div>
+            </div>
+
+            <div class="social-row">
+                <div class="social-icon"><i class="fa-solid fa-envelope"></i></div>
+                <div>hello@vibescape.stay</div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    © 2025 Vibescape International Stays – Text us, call us or send a meme with your dates.
+</footer>
+
+</body>
+</html>
